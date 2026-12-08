@@ -1135,7 +1135,9 @@
             button.disabled = true;
             button.classList.add('opacity-60');
             try {
-                const email = usernameToInternalEmail(username);
+const email = clean === "sepide"
+? "Sepide.aboui20@gmail.com"
+: `${clean}@${ISPORT_LOGIN_DOMAIN}`;
                 const { data, error } = await state.supabaseClient.auth.signInWithPassword({ email, password });
                 if (error) throw new Error('نام کاربری یا رمز عبور اشتباه است.');
                 await loadAuthenticatedProfile(data.user);
