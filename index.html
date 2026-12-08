@@ -1021,7 +1021,11 @@
         }
 
         function usernameToInternalEmail(username) {
-            const clean = String(username || '').trim().toLowerCase();
+           const clean = username.trim().toLowerCase();
+
+const email = clean === "sepide"
+? "Sepide.aboui20@gmail.com"
+: `${clean}@${ISPORT_LOGIN_DOMAIN}`;
             if (!/^[a-z0-9._-]{3,40}$/.test(clean)) throw new Error('نام کاربری باید حداقل ۳ کاراکتر و فقط شامل حروف انگلیسی، عدد، نقطه، خط تیره یا زیرخط باشد.');
             return `${clean}@${ISPORT_LOGIN_DOMAIN}`;
         }
