@@ -1130,32 +1130,45 @@ const email = clean === "sepide"
             document.getElementById('login-submit-btn').innerHTML = '<span>ورود به پنل ارزیابی</span><i data-lucide="arrow-left" class="w-4 h-4"></i>';
             lucide.createIcons();
         }
+async function handleLogin(e) {
+e.preventDefault();
 
-        async function handleLogin(e) {
-            e.preventDefault();
-            const username = document.getElementById('login-name').value.trim().toLowerCase();
-            const password = document.getElementById('login-pass').value;
-            const button = document.getElementById('login-submit-btn');
-            button.disabled = true;
-            button.classList.add('opacity-60');
-            try {function usernameToInternalEmail(username) {
-           const clean = username.trim().toLowerCase();
+const username = document.getElementById('login-name').value.trim().toLowerCase();
+const password = document.getElementById('login-pass').value;
+const button = document.getElementById('login-submit-btn');
+
+button.disabled = true;
+button.classList.add('opacity-60');
+
+try {
+const clean = username;
 
 const email = clean === "sepide"
 ? "Sepide.aboui20@gmail.com"
 : `${clean}@${ISPORT_LOGIN_DOMAIN}`;
-                const { data, error } = await state.supabaseClient.auth.signInWithPassword({ email, password });
-                if (error) throw new Error('نام کاربری یا رمز عبور اشتباه است.');
-                await loadAuthenticatedProfile(data.user);
-                document.getElementById('login-pass').value = '';
-                showToast(`خوش آمدید ${state.currentUser.name}`, 'success');
-            } catch (err) {
-                showToast(err.message || 'ورود انجام نشد. اتصال اینترنت را بررسی کنید.', 'error');
-            } finally {
-                button.disabled = false;
-                button.classList.remove('opacity-60');
-            }
-        }
+
+const { data, error } = await state.supabaseClient.auth.signInWithPassword({
+email,
+password
+});
+
+if (error) throw error;
+
+await loadAuthenticatedProfile(data.user);
+
+document.getElementById('login-pass').value = '';
+showToast(`خوش آمدید ${state.currentUser.name}`, 'success');
+
+} catch (err) {
+console.error('Login error:', err);
+showToast(err.message || 'ورود انجام نشد.', 'error');
+
+} finally {
+button.disabled = false;
+button.classList.remove('opacity-60');
+}
+}
+
 
         async function handleChangePassword(e) {
             e.preventDefault();
