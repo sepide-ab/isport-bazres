@@ -1138,7 +1138,9 @@ const email = clean === "sepide"
             const button = document.getElementById('login-submit-btn');
             button.disabled = true;
             button.classList.add('opacity-60');
-            try {
+            try {function usernameToInternalEmail(username) {
+           const clean = username.trim().toLowerCase();
+
 const email = clean === "sepide"
 ? "Sepide.aboui20@gmail.com"
 : `${clean}@${ISPORT_LOGIN_DOMAIN}`;
