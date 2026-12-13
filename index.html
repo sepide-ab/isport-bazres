@@ -1356,7 +1356,7 @@ CREATE POLICY "Inspector insert and read" ON evaluations
             if (!state.supabaseClient || !authUser) throw new Error('نشست کاربری معتبر نیست.');
             const { data: profile, error } = await state.supabaseClient
                 .from('profiles')
-                .select('id, full_name, role, branch_id, username')
+                .select('id, full_name, role, branch_id')
                 .eq('id', authUser.id)
                 .maybeSingle();
 
