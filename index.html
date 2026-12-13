@@ -1320,6 +1320,8 @@ CREATE POLICY "Inspector insert and read" ON evaluations
         function usernameToEmail(username) {
             const clean = String(username || '').trim().toLowerCase();
             if (!clean) return '';
+            // Allow direct email login without appending the internal login domain.
+            if (clean.includes('@')) return clean;
             if (clean === 'sepide') return 'Sepide.aboui20@gmail.com';
             return `${clean}@${ISPORT_LOGIN_DOMAIN}`;
         }
